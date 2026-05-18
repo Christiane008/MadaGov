@@ -1,0 +1,26 @@
+[
+  {
+    "id": "app-001",
+    "service_id": "svc-001",
+    "user_id": "user-001",
+    "status": "pending",
+    "reference_number": "REF-20260101-0001",
+    "submitted_at": "2026-01-01T09:00:00Z",
+    "updated_at": "2026-01-01T09:00:00Z",
+    "notes": "",
+    "admin_notes": "",
+    "form_data": {"photo": "yes"}
+  },
+  {
+    "id": "app-002",
+    "service_id": "svc-002",
+    "user_id": "user-002",
+    "status": "under_review",
+    "reference_number": "REF-20260102-0002",
+    "submitted_at": "2026-01-02T11:20:00Z",
+    "updated_at": "2026-01-02T11:20:00Z",
+    "notes": "Documents en cours de vérification.",
+    "admin_notes": "",
+    "form_data": {"birth_place": "Fianarantsoa"}
+  }
+]

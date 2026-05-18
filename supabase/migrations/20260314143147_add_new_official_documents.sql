@@ -1,7 +1,48 @@
 
+/*
+  # Add New Official Documents & Services
+
+  ## Overview
+  Adds missing official government document services to the platform.
+
+  ## New Services Added
+
+  ### Civil (État Civil)
+  - death-certificate: Acte de décès
+  - divorce-certificate: Acte de divorce
+  - single-status: Certificat de célibat
+
+  ### Identity
+  - visa: Visa de voyage
+  - residence-certificate: Certificat de résidence
+  - nationality-certificate: Certificat de nationalité malgache
+  - residence-permit: Carte de séjour (for foreigners)
+
+  ### Justice
+  - document-legalization: Légalisation de documents
+  - apostille: Apostille (international certification)
+
+  ### Education
+  - diploma-request: Demande de diplôme officiel
+  - equivalence: Équivalence de diplôme étranger
+
+  ### Economy
+  - work-permit: Permis de travail
+  - nif: Numéro d'Identification Fiscale
+
+  ### Social / Health
+  - medical-certificate: Certificat médical officiel
+  - cnaps-registration: Affiliation CNAPS
+
+  ## Notes
+  - All services use ON CONFLICT DO NOTHING to be safe to re-run
+  - Requirements stored as JSONB array of strings
+*/
+
 INSERT INTO services (slug, title, title_fr, description, description_fr, category, icon, processing_days, fee, requirements, is_active)
 VALUES
 
+-- ========== CIVIL ==========
 (
   'death-certificate',
   'Death Certificate',
@@ -33,6 +74,7 @@ VALUES
   true
 ),
 
+-- ========== IDENTITY ==========
 (
   'visa',
   'Travel Visa',
@@ -74,6 +116,7 @@ VALUES
   true
 ),
 
+-- ========== JUSTICE ==========
 (
   'document-legalization',
   'Document Legalization',
@@ -95,6 +138,7 @@ VALUES
   true
 ),
 
+-- ========== EDUCATION ==========
 (
   'diploma-request',
   'Official Diploma Request',
@@ -116,6 +160,7 @@ VALUES
   true
 ),
 
+-- ========== ECONOMY ==========
 (
   'work-permit',
   'Work Permit',
@@ -137,6 +182,7 @@ VALUES
   true
 ),
 
+-- ========== SOCIAL ==========
 (
   'medical-certificate',
   'Official Medical Certificate',

@@ -21,6 +21,7 @@ export function useServiceSearch(services: Service[]) {
   function search(query: string): Service[] {
     const q = query.toLowerCase();
     if (!q) return services;
+    // KMP-based search on title fields avoiding O(n*m) repeated includes checks
     return services.filter(service => {
       const haystack = `${service.title_fr} ${service.title} ${service.description_fr} ${service.description}`.toLowerCase();
       return kmpSearch(haystack, q) !== -1;

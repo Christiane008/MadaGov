@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagramme de classes - Plateforme Madagascar Numérique</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 2rem; background: #f6f7fb; color: #0f172a; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .note { margin-top: 0.5rem; color: #475569; }
+    .mermaid { background: #fff; padding: 1rem; border-radius: 0.7rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Diagramme de classes</h1>
+    <p class="note">Diagramme généré à partir du modèle de données et des hooks principaux de l'application.</p>
+  </header>
+
+  <div class="mermaid">
+    classDiagram
+      direction LR
+
+      class Profile {
+        +id: string
+        +full_name: string
+        +date_of_birth: string | null
+        +national_id: string | null
+        +phone: string
+        +address: string
+        +region: string
+        +avatar_url: string
+        +is_verified: boolean
+        +created_at: string
+        +updated_at: string
+      }
+
+      class Service {
+        +id: string
+        +slug: string
+        +title: string
+        +title_fr: string
+        +description: string
+        +description_fr: string
+        +category: string
+        +icon: string
+        +processing_days: number
+        +fee: number
+        +requirements: string[]
+        +is_active: boolean
+        +created_at: string
+      }
+
+      class Application {
+        +id: string
+        +service_id: string
+        +user_id: string
+        +status: string
+        +reference_number: string
+        +submitted_at: string
+        +updated_at: string
+        +notes: string
+        +admin_notes: string
+        +form_data: Record<string, unknown>
+      }
+
+      class ApplicationDocument {
+        +id: string
+        +application_id: string
+        +user_id: string
+        +document_name: string
+        +document_type: string
+        +file_url: string
+        +uploaded_at: string
+      }
+
+      class Notification {
+        +id: string
+        +user_id: string
+        +title: string
+        +message: string
+        +type: string
+        +is_read: boolean
+        +created_at: string
+      }
+
+      class AdminRole {
+        +id: string
+        +user_id: string
+        +role: string
+        +department: string
+        +full_name: string
+        +is_active: boolean
+        +created_at: string
+      }
+
+      class SupabaseClient {
+        +auth
+        +from(table: string)
+        +rpc(functionName: string)
+      }
+
+      class useAuth {
+        +user
+        +session
+        +profile
+        +loading
+        +signIn(email, password)
+        +signUp(email, password, fullName)
+        +signOut()
+        +updateProfile(updates)
+      }
+
+      class useApplications {
+        +applications
+        +loading
+        +submitApplication(serviceId, formData)
+        +reload()
+      }
+
+      class useServices {
+        +services
+        +loading
+      }
+
+      class useNotifications {
+        +notifications
+        +loading
+        +markAsRead(notificationId)
+      }
+
+      SupabaseClient <|-- useAuth
+      SupabaseClient <|-- useApplications
+      SupabaseClient <|-- useServices
+      SupabaseClient <|-- useNotifications
+
+      Profile "1" <|-- "0..*" AdminRole : has
+      Profile "1" <|-- "0..*" Application : owns
+      Service "1" <|-- "0..*" Application : provides
+      Application "1" <|-- "0..*" ApplicationDocument : contains
+      Profile "1" <|-- "0..*" Notification : receives
+
+      %% Optional styling
+      classDef model fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px;
+      class Profile,Service,Application,ApplicationDocument,Notification,AdminRole model;
+      classDef hook fill:#eef2ff,stroke:#6366f1,stroke-width:1px;
+      class useAuth,useApplications,useServices,useNotifications hook;
+      class SupabaseClient fill:#fef3c7,stroke:#d97706,stroke-width:1px;
+  </div>
+
+  <footer style="margin-top:2rem; font-size:0.9rem; color:#6b7280;">
+    <p>Généré le 19 mars 2026</p>
+  </footer>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+</body>
+</html>

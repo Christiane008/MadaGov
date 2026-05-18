@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagramme de cas d'utilisation - Plateforme Madagascar Numérique</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 2rem; background: #f6f7fb; color: #0f172a; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .note { margin-top: 0.5rem; color: #475569; }
+    .mermaid { background: #fff; padding: 1rem; border-radius: 0.7rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Diagramme de cas d'utilisation</h1>
+    <p class="note">Exemples de cas d'utilisation pour les acteurs clés de la plateforme.</p>
+  </header>
+
+  <div class="mermaid">
+    %%{init: {"theme":"base","themeVariables":{"primaryColor":"#1f2937","secondaryColor":"#f8fafc","edgeLabelBackground":"#f3f4f6","clusterBkg":"#f3f4f6","actorTextColor":"#0f172a","actorBorder":"#64748b"}}}%%
+    %% Diagramme des cas d'utilisation détaillé pour Madagascar Numérique
+    usecaseDiagram
+      actor "Citoyen" as Citizen
+      actor "Agent / Admin" as Admin
+
+      %% Cas d'utilisation Citoyen
+      Citizen --> (S'enregistrer ou se connecter)
+      Citizen --> (Mettre à jour son profil)
+      Citizen --> (Voir la liste des services)
+      Citizen --> (Consulter les détails d'un service)
+      Citizen --> (Soumettre une demande de service)
+      Citizen --> (Télécharger des documents pour une demande)
+      Citizen --> (Suivre l'état d'une demande)
+      Citizen --> (Recevoir des notifications)
+      Citizen --> (Consulter son historique de demandes)
+
+      %% Cas d'utilisation Admin
+      Admin --> (Se connecter en tant qu'administrateur)
+      Admin --> (Voir le tableau de bord administratif)
+      Admin --> (Gérer les services\n(créer, modifier, activer/désactiver))
+      Admin --> (Consulter et traiter les demandes)
+      Admin --> (Approuver ou rejeter une demande)
+      Admin --> (Ajouter des notes administratives)
+      Admin --> (Gérer les utilisateurs / citoyens)
+      Admin --> (Consulter les rapports et statistiques)
+      Admin --> (Envoyer des notifications aux citoyens)
+
+      %% Relations d'inclusion
+      (Soumettre une demande de service) ..> (Recevoir des notifications) : <<include>>
+      (Télécharger des documents pour une demande) ..> (Soumettre une demande de service) : <<include>>
+      (Consulter et traiter les demandes) ..> (Recevoir des notifications) : <<include>>
+      (Approuver ou rejeter une demande) ..> (Envoyer des notifications aux citoyens) : <<include>>
+  </div>
+
+  <footer style="margin-top:2rem; font-size:0.9rem; color:#6b7280;">
+    <p>Généré le 19 mars 2026</p>
+  </footer>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+</body>
+</html>

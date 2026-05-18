@@ -4,7 +4,7 @@ import { FenwickTree } from '../lib/algorithms/fenwick';
 
 export function useApplicationStats(applications: Application[]) {
   const stats = useMemo(() => {
-    const fenwick = new FenwickTree(100);
+    const fenwick = new FenwickTree(100); // Assuming days 0-99 for simplicity
     const today = new Date();
     const dayIndex = (d: Date) => Math.floor((today.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
 

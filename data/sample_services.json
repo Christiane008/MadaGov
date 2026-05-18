@@ -1,0 +1,47 @@
+[
+  {
+    "id": "svc-001",
+    "slug": "carte-identite",
+    "title": "Carte d'identité nationale",
+    "title_fr": "Carte d'identité nationale",
+    "description": "Demande de carte d'identité nationale.",
+    "description_fr": "Demande de carte d'identité nationale.",
+    "category": "Civil",
+    "icon": "id-card",
+    "processing_days": 14,
+    "fee": 0,
+    "requirements": ["Photo", "Justificatif de domicile"],
+    "is_active": true,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "svc-002",
+    "slug": "certificat-naissance",
+    "title": "Certificat de naissance",
+    "title_fr": "Certificat de naissance",
+    "description": "Extraction du certificat de naissance.",
+    "description_fr": "Extraction du certificat de naissance.",
+    "category": "Civil",
+    "icon": "file-text",
+    "processing_days": 7,
+    "fee": 500,
+    "requirements": ["Nom complet", "Date de naissance"],
+    "is_active": true,
+    "created_at": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": "svc-003",
+    "slug": "permis-conduire",
+    "title": "Permis de conduire",
+    "title_fr": "Permis de conduire",
+    "description": "Demande de permis de conduire (formation, examen).",
+    "description_fr": "Demande de permis de conduire (formation, examen).",
+    "category": "Transport",
+    "icon": "truck",
+    "processing_days": 30,
+    "fee": 1500,
+    "requirements": ["Photo", "Certificat médical"],
+    "is_active": true,
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+]

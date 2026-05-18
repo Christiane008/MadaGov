@@ -1,0 +1,28 @@
+[
+  {
+    "id": "user-001",
+    "full_name": "Jean Rabe",
+    "date_of_birth": "1990-04-12",
+    "national_id": "AA123456",
+    "phone": "+261331234567",
+    "address": "Antananarivo, Madagascar",
+    "region": "Analamanga",
+    "avatar_url": "",
+    "is_verified": true,
+    "created_at": "2024-01-15T08:00:00Z",
+    "updated_at": "2024-01-15T08:00:00Z"
+  },
+  {
+    "id": "user-002",
+    "full_name": "Rasoa Andrianarisoa",
+    "date_of_birth": "1985-11-02",
+    "national_id": "BB987654",
+    "phone": "+261334567890",
+    "address": "Fianarantsoa, Madagascar",
+    "region": "Haute Matsiatra",
+    "avatar_url": "",
+    "is_verified": false,
+    "created_at": "2024-02-01T09:30:00Z",
+    "updated_at": "2024-02-01T09:30:00Z"
+  }
+]
